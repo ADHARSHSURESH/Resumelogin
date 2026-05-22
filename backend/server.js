@@ -7,62 +7,86 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+/* =========================================
+   MONGODB ATLAS CONNECTION
+========================================= */
 
-// MongoDB Atlas Connection
 mongoose.connect(
   "mongodb+srv://adharshsr2003_db_user:mh3LaN7Csz0R3heu@resumebuilder.hz0tfib.mongodb.net/loginpage?retryWrites=true&w=majority&appName=ResumeBuilder"
 )
 .then(() => {
-  console.log("MongoDB Atlas Connected");
+  console.log("MongoDB Atlas Connected Successfully");
 })
 .catch((err) => {
-  console.log(err);
+  console.log("MongoDB Connection Error:", err);
 });
 
 
+/* =========================================
+   USER SCHEMA
+========================================= */
 
-// User Schema
 const UserSchema = new mongoose.Schema({
-  name: String,
-  email: String,
-  password: String,
+
+  name: {
+    type: String,
+    required: true
+  },
+
+  email: {
+    type: String,
+    required: true,
+    unique: true
+  },
+
+  password: {
+    type: String,
+    required: true
+  }
+
 });
 
+/* =========================================
+   USER MODEL
+========================================= */
 
-// Users Collection
 const User = mongoose.model("User", UserSchema);
 
 
+/* =========================================
+   SIGNUP API
+========================================= */
 
-// Signup API
 app.post("/signup", async (req, res) => {
 
   try {
 
     const { name, email, password } = req.body;
 
-    // Check existing user
+    // CHECK USER EXIST
     const existingUser = await User.findOne({ email });
 
     if (existingUser) {
 
-      return res.json({
-        message: "User already exists",
+      return res.status(400).json({
+        message: "User already exists"
       });
+
     }
 
-    // Create new user
+    // CREATE USER
     const newUser = new User({
       name,
       email,
-      password,
+      password
     });
 
-    // Save user
+    // SAVE USER
     await newUser.save();
 
-    res.json({
-      message: "Signup successful",
+    res.status(201).json({
+      message: "Signup Successful",
+      user: newUser
     });
 
   } catch (error) {
@@ -70,41 +94,47 @@ app.post("/signup", async (req, res) => {
     console.log(error);
 
     res.status(500).json({
-      message: "Signup failed",
+      message: "Signup Failed"
     });
+
   }
+
 });
 
 
+/* =========================================
+   LOGIN API
+========================================= */
 
-
-// Login API
 app.post("/login", async (req, res) => {
 
   try {
 
     const { email, password } = req.body;
 
-    // Find user
+    // FIND USER
     const user = await User.findOne({ email });
 
     if (!user) {
 
-      return res.json({
-        message: "User not found",
+      return res.status(404).json({
+        message: "User Not Found"
       });
+
     }
 
-    // Check password directly
-    if (password !== user.password) {
+    // PASSWORD CHECK
+    if (user.password !== password) {
 
-      return res.json({
-        message: "Invalid password",
+      return res.status(401).json({
+        message: "Invalid Password"
       });
+
     }
 
-    res.json({
-      message: "Login successful",
+    res.status(200).json({
+      message: "Login Successful",
+      user
     });
 
   } catch (error) {
@@ -112,47 +142,188 @@ app.post("/login", async (req, res) => {
     console.log(error);
 
     res.status(500).json({
-      message: "Login failed",
+      message: "Login Failed"
     });
+
   }
+
 });
 
 
+/* =========================================
+   RESUME SCHEMA
+========================================= */
 
-
-// Resume Schema
 const ResumeSchema = new mongoose.Schema({
 
-  name: String,
-  email: String,
-  phone: String,
-  address: String,
-  skills: String,
-  education: String,
-  experience: String,
+  /* USER ID */
 
+  userId: {
+    type: String,
+    default: ""
+  },
+
+  /* PERSONAL INFORMATION */
+
+  fullName: {
+    type: String,
+    default: ""
+  },
+
+  professionalTitle: {
+    type: String,
+    default: ""
+  },
+
+  email: {
+    type: String,
+    default: ""
+  },
+
+  phone: {
+    type: String,
+    default: ""
+  },
+
+  address: {
+    type: String,
+    default: ""
+  },
+
+  /* PROFILE PHOTO */
+
+  profilePhoto: {
+    type: String,
+    default: ""
+  },
+
+  /* PROFESSIONAL LINKS */
+
+  linkedin: {
+    type: String,
+    default: ""
+  },
+
+  github: {
+    type: String,
+    default: ""
+  },
+
+  portfolio: {
+    type: String,
+    default: ""
+  },
+
+  /* RESUME DETAILS */
+
+  summary: {
+    type: String,
+    default: ""
+  },
+
+  skills: {
+    type: String,
+    default: ""
+  },
+
+  education: {
+    type: String,
+    default: ""
+  },
+
+  experience: {
+    type: String,
+    default: ""
+  },
+
+  projects: {
+    type: String,
+    default: ""
+  },
+
+  certifications: {
+    type: String,
+    default: ""
+  },
+
+  languages: {
+    type: String,
+    default: ""
+  },
+
+  interests: {
+    type: String,
+    default: ""
+  }
+
+},
+{
+  timestamps: true
 });
 
 
-// Resume Collection
+/* =========================================
+   RESUME MODEL
+========================================= */
+
 const Resume = mongoose.model("Resume", ResumeSchema);
 
 
+/* =========================================
+   SAVE RESUME API
+========================================= */
 
-
-// Save Resume API
 app.post("/saveResume", async (req, res) => {
 
   try {
 
-    console.log(req.body);
+    // CREATE NEW RESUME
+    const newResume = new Resume({
 
-    const newResume = new Resume(req.body);
+      userId: req.body.userId,
 
+      fullName: req.body.fullName,
+
+      professionalTitle: req.body.professionalTitle,
+
+      email: req.body.email,
+
+      phone: req.body.phone,
+
+      address: req.body.address,
+
+      profilePhoto: req.body.profilePhoto,
+
+      linkedin: req.body.linkedin,
+
+      github: req.body.github,
+
+      portfolio: req.body.portfolio,
+
+      summary: req.body.summary,
+
+      skills: req.body.skills,
+
+      education: req.body.education,
+
+      experience: req.body.experience,
+
+      projects: req.body.projects,
+
+      certifications: req.body.certifications,
+
+      languages: req.body.languages,
+
+      interests: req.body.interests
+
+    });
+
+    // SAVE TO DATABASE
     await newResume.save();
 
-    res.json({
-      message: "Resume Saved Successfully"
+    res.status(201).json({
+      message: "Resume Saved Successfully",
+      data: newResume
     });
 
   } catch (error) {
@@ -160,40 +331,56 @@ app.post("/saveResume", async (req, res) => {
     console.log(error);
 
     res.status(500).json({
-      message: "Error Saving Resume"
+      message: "Server Error"
     });
+
   }
+
 });
 
 
-app.get("/resumes", async (req, res) => {
+/* =========================================
+   GET ALL RESUMES API
+========================================= */
+
+app.get("/getResumes", async (req, res) => {
 
   try {
 
     const resumes = await Resume.find();
 
-    res.json(resumes);
+    res.status(200).json(resumes);
 
   } catch (error) {
 
     console.log(error);
 
     res.status(500).json({
-      message: error.message
+      message: "Error Fetching Resumes"
     });
+
   }
+
 });
 
 
-
-
-
+/* =========================================
+   HOME ROUTE
+========================================= */
 
 app.get("/", (req, res) => {
+
   res.send("Backend Running Successfully");
+
 });
 
 
+/* =========================================
+   SERVER
+========================================= */
+
 app.listen(5000, () => {
-  console.log("Server running on port 5000");
+
+  console.log("Server Running On Port 5000");
+
 });

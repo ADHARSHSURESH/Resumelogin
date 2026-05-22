@@ -1,248 +1,421 @@
+/* =========================
+   GLOBAL
+========================= */
+
 *{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-
-
-/* HTML + BODY */
-
 html,
 body{
-
   width: 100%;
-  height: 100%;
-
-  overflow-y: auto;
+  min-height: 100%;
   overflow-x: hidden;
-
   font-family: Arial, sans-serif;
-
-  background: linear-gradient(
-    135deg,
-    #0f172a,
-    #1e3a5f
-  );
+  background: #f4f7fb;
 }
 
-
-
-/* MAIN CONTAINER */
+/* =========================
+   MAIN CONTAINER
+========================= */
 
 .main-container{
-
   width: 100%;
-
   min-height: 100vh;
-
   display: flex;
-
-  justify-content: center;
-
-  align-items: flex-start;
-
-  padding: 30px 15px;
-
-  overflow-y: auto;
+  gap: 30px;
+  padding: 30px;
 }
 
+/* =========================
+   CENTER FORM
+========================= */
 
+.main-container.center{
+  justify-content: center;
+  align-items: flex-start;
+}
 
-/* RESUME CARD */
+/* =========================
+   SPLIT SCREEN
+========================= */
+
+.main-container.split{
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* =========================
+   LEFT SECTION
+========================= */
+
+.left-section{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================
+   RIGHT SECTION
+========================= */
+
+.right-section{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================
+   FORM CARD
+========================= */
 
 .resume-card{
-
   width: 100%;
-
-  max-width: 750px;
-
+  max-width: 900px;   /* BIGGER WIDTH */
   background: white;
-
+  padding: 35px;
   border-radius: 15px;
-
-  padding: 30px;
-
-  margin-bottom: 40px;
-
-  box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
+/* =========================
+   PREVIEW CARD
+========================= */
 
+.preview-card{
+  width: 100%;
+  max-width: 850px;
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
 
-/* TITLE */
+/* =========================
+   TITLE
+========================= */
 
 .title{
-
   text-align: center;
-
-  font-size: 42px;
-
-  color: #222;
-
+  font-size: 34px;
+  color: #1e293b;
   margin-bottom: 10px;
 }
 
-
-
-/* SUBTITLE */
-
 .subtitle{
-
   text-align: center;
-
-  color: gray;
-
-  margin-bottom: 25px;
-
-  font-size: 18px;
+  color: #64748b;
+  margin-bottom: 30px;
+  font-size: 16px;
 }
 
-
-
-/* FORM */
+/* =========================
+   FORM
+========================= */
 
 .resume-form{
-
   display: flex;
-
   flex-direction: column;
-
-  gap: 18px;
-}
-
-
-
-/* INPUT GROUP */
-
-.input-group{
-
-  display: flex;
-
   gap: 15px;
 }
 
+/* =========================
+   HEADINGS
+========================= */
 
+.resume-form h2{
+  color: #0f172a;
+  margin-top: 20px;
+  margin-bottom: 5px;
+  font-size: 22px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 5px;
+}
 
-/* INPUTS */
+/* =========================
+   INPUTS
+========================= */
 
-input,
-textarea{
-
+.resume-form input,
+.resume-form textarea{
   width: 100%;
-
   padding: 14px;
-
-  border: 1px solid #ccc;
-
+  border: 1px solid #cbd5e1;
   border-radius: 10px;
-
   font-size: 16px;
-
   outline: none;
-}
-
-
-
-/* INPUT FOCUS */
-
-input:focus,
-textarea:focus{
-
-  border-color: #4facfe;
-
-  box-shadow: 0px 0px 8px rgba(79,172,254,0.5);
-}
-
-
-
-/* TEXTAREA */
-
-textarea{
-
-  min-height: 90px;
-
-  resize: vertical;
-}
-
-
-
-/* BUTTON */
-
-button{
-
-  padding: 14px;
-
-  border: none;
-
-  border-radius: 10px;
-
-  background: #4facfe;
-
-  color: white;
-
-  font-size: 18px;
-
-  cursor: pointer;
-
   transition: 0.3s;
 }
 
-button:hover{
-
-  background: #00c6fb;
+.resume-form textarea{
+  min-height: 120px;
+  resize: vertical;
 }
 
+/* =========================
+   INPUT FOCUS
+========================= */
 
+.resume-form input:focus,
+.resume-form textarea:focus{
+  border-color: #2563eb;
+  box-shadow: 0 0 5px rgba(37,99,235,0.3);
+}
 
-/* MOBILE RESPONSIVE */
+/* =========================
+   BUTTON
+========================= */
+
+.resume-form button{
+  margin-top: 20px;
+  padding: 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.resume-form button:hover{
+  background: #1d4ed8;
+}
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+
+.profile-image{
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 20px;
+  border: 4px solid #2563eb;
+}
+
+/* =========================
+   PREVIEW NAME
+========================= */
+
+.preview-name{
+  text-align: center;
+  font-size: 34px;
+  color: #0f172a;
+}
+
+.preview-card h3{
+  text-align: center;
+  color: #475569;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   PREVIEW TEXT
+========================= */
+
+.preview-card p{
+  margin: 5px 0;
+  line-height: 1.4;
+  font-size: 14px;
+  color: #334155;
+  word-break: break-word;
+}
+
+/* =========================
+   PREVIEW TITLES
+========================= */
+
+.preview-card h2{
+  margin-top: 12px;
+  margin-bottom: 5px;
+  font-size: 20px;
+  color: #2563eb;
+  border-bottom: 2px solid #dbeafe;
+  padding-bottom: 5px;
+}
+
+/* =========================
+   HR
+========================= */
+
+.preview-card hr{
+  margin: 20px 0;
+  border: 1px solid #e2e8f0;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.print-btn,
+.edit-btn,
+.clear-btn{
+  width: 250px;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* PRINT */
+
+.print-btn{
+  background: #16a34a;
+  color: white;
+}
+
+/* EDIT */
+
+.edit-btn{
+  background: #f59e0b;
+  color: white;
+}
+
+/* CLEAR */
+
+.clear-btn{
+  background: #dc2626;
+  color: white;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media screen and (max-width: 1024px){
+
+  .main-container.split{
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .resume-card,
+  .preview-card{
+    max-width: 100%;
+  }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
 
 @media screen and (max-width: 768px){
 
-  .resume-card{
+  .main-container{
+    padding: 15px;
+  }
 
+  .resume-card,
+  .preview-card{
     padding: 20px;
   }
 
   .title{
-
-    font-size: 30px;
+    font-size: 28px;
   }
 
-  .subtitle{
+  .preview-name{
+    font-size: 28px;
+  }
 
+  .resume-form input,
+  .resume-form textarea{
     font-size: 15px;
+    padding: 12px;
   }
 
-  .input-group{
-
-    flex-direction: column;
+  .print-btn,
+  .edit-btn,
+  .clear-btn{
+    width: 100%;
   }
 
-  input,
-  textarea{
-
-    font-size: 14px;
+  .profile-image{
+    width: 110px;
+    height: 110px;
   }
 
-  button{
-
-    font-size: 16px;
-  }
 }
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media screen and (max-width: 480px){
+
+  .resume-card,
+  .preview-card{
+    padding: 15px;
+  }
+
+  .title{
+    font-size: 24px;
+  }
+
+  .preview-name{
+    font-size: 24px;
+  }
+
+}
+
+
+
+
+/* =========================
+   PRINT SETTINGS
+========================= */
 
 @media print {
 
-  button {
-    display: none;
+  body {
+    background: white;
   }
 
-  .resume-card {
-    display: none;
+  .left-section,
+  .print-btn,
+  .edit-btn,
+  .clear-btn {
+    display: none !important;
   }
 
-  .preview-container {
+  .right-section {
     width: 100%;
-    padding: 20px;
+    display: block;
   }
+
+  .preview-card {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 20mm;
+    margin: 0 auto;
+    box-shadow: none;
+    border-radius: 0;
+    background: white;
+
+    /* IMPORTANT */
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .preview-card h2,
+  .preview-card p,
+  .preview-card img {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
 }

@@ -1,15 +1,83 @@
 import mongoose from "mongoose";
 
-const ResumeSchema = new mongoose.Schema({
+const resumeSchema = new mongoose.Schema({
 
-  name: String,
-  email: String,
-  phone: String,
-  address: String,
-  skills: String,
-  education: String,
-  experience: String
+  userId: {
+    type: String
+  },
 
+  fullName: {
+    type: String
+  },
+
+  professionalTitle: {
+    type: String
+  },
+
+  email: {
+    type: String
+  },
+
+  phone: {
+    type: String
+  },
+
+  address: {
+    type: String
+  },
+
+  profilePhoto: {
+    type: String
+  },
+
+  linkedin: {
+    type: String
+  },
+
+  github: {
+    type: String
+  },
+
+  portfolio: {
+    type: String
+  },
+
+  summary: {
+    type: String
+  },
+
+  skills: {
+    type: String
+  },
+
+  education: {
+    type: String
+  },
+
+  experience: {
+    type: String
+  },
+
+  projects: {
+    type: String
+  },
+
+  certifications: {
+    type: String
+  },
+
+  languages: {
+    type: String
+  },
+
+  interests: {
+    type: String
+  }
+
+}, {
+  timestamps: true
 });
 
-export default mongoose.model("Resume", ResumeSchema);
+const Resume = mongoose.model("Resume", resumeSchema);
+
+export default Resume;
